@@ -1,0 +1,32 @@
+{%  extends 'base.html.twig' %}
+
+{%  block title %}ConferenceGuestbook - {{ conference }}{% endblock %}
+
+{%  block body %}
+    <h2>{{ conference }}</h2>
+
+    {% if comments|length > 0  %}
+
+        {% for comment in comments %}
+            {% if comment.photoFileName %}
+                <img src="{{ asset('uploads/photos/' ~ comment.photoFileName) }}" style="max-width: 200px;">
+            {% endif %}
+            <h4>{{ comment.author }}</h4>
+            <small> {{ comment.createdAt|format_datetime('medium', 'short') }}</small>
+            <p>{{ comment.text }}</p>
+        {% endfor %}
+
+        There are {{ comments.totalCount }} comments.
+
+        {% if comments.hasPreviousPage %}
+            <a href="{{ path('conference', {id: conference.id, offset: comments.previousWindow.firstResult}) }}">Previous</a>
+        {% endif %}
+        {% if comments.hasNextPage %}
+            <a href="{{ path('conference', {id: conference.id, offset: comments.nextWindow.firstResult}) }}">Next</a>
+        {% endif %}
+
+    {% else %}
+
+        <div>No comments have been posted yet for this conference.</div>
+    {% endif %}
+{%  endblock %}

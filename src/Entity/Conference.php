@@ -35,16 +35,42 @@ class Conference
         $this->comments = new ArrayCollection();
     }
 
+    /**
+     * Returns the string representation of the conference (city and year).
+     *
+     * @return string
+     */
+    public function __toString(): string
+    {
+        return $this->city . ' ' . $this->year;
+    }
+
+    /**
+     * Gets the ID of the conference.
+     *
+     * @return int|null
+     */
     public function getId(): ?int
     {
         return $this->id;
     }
 
+    /**
+     * Gets the city of the conference.
+     *
+     * @return string|null
+     */
     public function getCity(): ?string
     {
         return $this->city;
     }
 
+    /**
+     * Sets the city of the conference.
+     *
+     * @param string $city
+     * @return static
+     */
     public function setCity(string $city): static
     {
         $this->city = $city;
@@ -52,11 +78,22 @@ class Conference
         return $this;
     }
 
+    /**
+     * Gets the year of the conference.
+     *
+     * @return string|null
+     */
     public function getYear(): ?string
     {
         return $this->year;
     }
 
+    /**
+     * Sets the year of the conference.
+     *
+     * @param string $year
+     * @return static
+     */
     public function setYear(string $year): static
     {
         $this->year = $year;
@@ -64,11 +101,22 @@ class Conference
         return $this;
     }
 
+    /**
+     * Checks if the conference is international.
+     *
+     * @return bool|null
+     */
     public function isInternational(): ?bool
     {
         return $this->isInternational;
     }
 
+    /**
+     * Sets whether the conference is international.
+     *
+     * @param bool $isInternational
+     * @return static
+     */
     public function setIsInternational(bool $isInternational): static
     {
         $this->isInternational = $isInternational;
@@ -77,6 +125,8 @@ class Conference
     }
 
     /**
+     * Gets the comments associated with the conference.
+     *
      * @return Collection<int, Comment>
      */
     public function getComments(): Collection
@@ -84,6 +134,12 @@ class Conference
         return $this->comments;
     }
 
+    /**
+     * Adds a comment to the conference.
+     *
+     * @param Comment $comment
+     * @return static
+     */
     public function addComment(Comment $comment): static
     {
         if (!$this->comments->contains($comment)) {
@@ -94,6 +150,12 @@ class Conference
         return $this;
     }
 
+    /**
+     * Removes a comment from the conference.
+     *
+     * @param Comment $comment
+     * @return static
+     */
     public function removeComment(Comment $comment): static
     {
         if ($this->comments->removeElement($comment)) {
